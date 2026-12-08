@@ -40,6 +40,7 @@ class CoreFirebaseOptions {
     required this.databaseURL,
     required this.storageBucket,
     required this.trackingId,
+    required this.androidCert,
   });
 
   final String apiKey;
@@ -69,6 +70,8 @@ class CoreFirebaseOptions {
   final String? iosBundleId;
 
   final String? appGroupId;
+
+  final String? androidCert;
 }
 
 class CoreInitializeResponse {

@@ -48,6 +48,7 @@ class FirebaseOptions {
     this.trackingId,
     this.deepLinkURLScheme,
     this.androidClientId,
+    this.androidCert,
     this.iosClientId,
     this.iosBundleId,
     this.appGroupId,
@@ -70,6 +71,7 @@ class FirebaseOptions {
       trackingId = options.trackingId,
       deepLinkURLScheme = options.deepLinkURLScheme,
       androidClientId = options.androidClientId,
+      androidCert = options.androidCert,
       iosClientId = options.iosClientId,
       iosBundleId = options.iosBundleId,
       appGroupId = options.appGroupId,
@@ -90,6 +92,7 @@ class FirebaseOptions {
     String? trackingId,
     String? deepLinkURLScheme,
     String? androidClientId,
+    String? androidCert,
     String? iosClientId,
     String? iosBundleId,
     String? appGroupId,
@@ -106,6 +109,7 @@ class FirebaseOptions {
       trackingId: trackingId ?? this.trackingId,
       deepLinkURLScheme: deepLinkURLScheme ?? this.deepLinkURLScheme,
       androidClientId: androidClientId ?? this.androidClientId,
+      androidCert: androidCert ?? this.androidCert,
       iosClientId: iosClientId ?? this.iosClientId,
       iosBundleId: iosBundleId ?? this.iosBundleId,
       appGroupId: appGroupId ?? this.appGroupId,
@@ -163,6 +167,12 @@ class FirebaseOptions {
   /// This value is used on Android only.
   final String? androidClientId;
 
+  /// The uppercase hex SHA-1 signing certificate fingerprint sent in the
+  /// `X-Android-Cert` HTTP header by Android Firebase SDKs.
+  ///
+  /// This value is used on Android only.
+  final String? androidCert;
+
   /// The iOS client ID from the Firebase Console, for example
   /// "12345.apps.googleusercontent.com."
   ///
@@ -198,6 +208,7 @@ class FirebaseOptions {
       'trackingId': trackingId,
       'deepLinkURLScheme': deepLinkURLScheme,
       'androidClientId': androidClientId,
+      'androidCert': androidCert,
       'iosClientId': iosClientId,
       'iosBundleId': iosBundleId,
       'appGroupId': appGroupId,

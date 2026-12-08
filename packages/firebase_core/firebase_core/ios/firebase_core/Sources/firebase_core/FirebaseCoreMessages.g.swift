@@ -27,12 +27,13 @@ final class PigeonError: Error {
   }
 
   var localizedDescription: String {
-    "PigeonError(code: \(code), message: \(message ?? "<nil>"), details: \(details ?? "<nil>"))"
+    return
+      "PigeonError(code: \(code), message: \(message ?? "<nil>"), details: \(details ?? "<nil>"))"
   }
 }
 
 private func wrapResult(_ result: Any?) -> [Any?] {
-  [result]
+  return [result]
 }
 
 private func wrapError(_ error: Any) -> [Any?] {
@@ -69,14 +70,13 @@ enum FirebaseCoreMessagesPigeonInternal {
 
     return innerValue is NSNull
   }
-
   static func doubleEquals(_ lhs: Double, _ rhs: Double) -> Bool {
-    (lhs.isNaN && rhs.isNaN) || lhs == rhs
+    return (lhs.isNaN && rhs.isNaN) || lhs == rhs
   }
 
   static func doubleHash(_ value: Double, _ hasher: inout Hasher) {
     if value.isNaN {
-      hasher.combine(0x7FF8_0000_0000_0000)
+      hasher.combine(0x7FF8000000000000)
     } else {
       // Normalize -0.0 to 0.0
       hasher.combine(value == 0 ? 0 : value)
@@ -148,7 +148,7 @@ enum FirebaseCoreMessagesPigeonInternal {
 
   static func deepHash(value: Any?, hasher: inout Hasher) {
     let cleanValue = nilOrValue(value) as Any?
-    if let cleanValue {
+    if let cleanValue = cleanValue {
       if let doubleValue = cleanValue as? Double {
         doubleHash(doubleValue, &hasher)
       } else if let valueList = cleanValue as? [Any?] {
@@ -178,6 +178,7 @@ enum FirebaseCoreMessagesPigeonInternal {
       hasher.combine(0)
     }
   }
+
 }
 
 private func nilOrValue<T>(_ value: Any?) -> T? {
@@ -185,22 +186,25 @@ private func nilOrValue<T>(_ value: Any?) -> T? {
   return value as! T?
 }
 
+
 /// Generated class from Pigeon that represents data sent in messages.
 struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
   var apiKey: String
   var appId: String
   var messagingSenderId: String
   var projectId: String
-  var authDomain: String?
-  var databaseURL: String?
-  var storageBucket: String?
-  var measurementId: String?
-  var trackingId: String?
-  var deepLinkURLScheme: String?
-  var androidClientId: String?
-  var iosClientId: String?
-  var iosBundleId: String?
-  var appGroupId: String?
+  var authDomain: String? = nil
+  var databaseURL: String? = nil
+  var storageBucket: String? = nil
+  var measurementId: String? = nil
+  var trackingId: String? = nil
+  var deepLinkURLScheme: String? = nil
+  var androidClientId: String? = nil
+  var iosClientId: String? = nil
+  var iosBundleId: String? = nil
+  var appGroupId: String? = nil
+  var androidCert: String? = nil
+
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> CoreFirebaseOptions? {
@@ -218,6 +222,7 @@ struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
     let iosClientId: String? = nilOrValue(pigeonVar_list[11])
     let iosBundleId: String? = nilOrValue(pigeonVar_list[12])
     let appGroupId: String? = nilOrValue(pigeonVar_list[13])
+    let androidCert: String? = nilOrValue(pigeonVar_list[14])
 
     return CoreFirebaseOptions(
       apiKey: apiKey,
@@ -233,12 +238,12 @@ struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
       androidClientId: androidClientId,
       iosClientId: iosClientId,
       iosBundleId: iosBundleId,
-      appGroupId: appGroupId
+      appGroupId: appGroupId,
+      androidCert: androidCert
     )
   }
-
   func toList() -> [Any?] {
-    [
+    return [
       apiKey,
       appId,
       messagingSenderId,
@@ -253,27 +258,14 @@ struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
       iosClientId,
       iosBundleId,
       appGroupId,
+      androidCert,
     ]
   }
-
   static func == (lhs: CoreFirebaseOptions, rhs: CoreFirebaseOptions) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.apiKey, rhs.apiKey)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.appId, rhs.appId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.messagingSenderId, rhs.messagingSenderId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.projectId, rhs.projectId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.authDomain, rhs.authDomain)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.databaseURL, rhs.databaseURL)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.storageBucket, rhs.storageBucket)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.measurementId, rhs.measurementId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.trackingId, rhs.trackingId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.deepLinkURLScheme, rhs.deepLinkURLScheme)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.androidClientId, rhs.androidClientId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.iosClientId, rhs.iosClientId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.iosBundleId, rhs.iosBundleId)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.appGroupId, rhs.appGroupId)
+    return FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.apiKey, rhs.apiKey) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.appId, rhs.appId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.messagingSenderId, rhs.messagingSenderId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.projectId, rhs.projectId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.authDomain, rhs.authDomain) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.databaseURL, rhs.databaseURL) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.storageBucket, rhs.storageBucket) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.measurementId, rhs.measurementId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.trackingId, rhs.trackingId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.deepLinkURLScheme, rhs.deepLinkURLScheme) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.androidClientId, rhs.androidClientId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.iosClientId, rhs.iosClientId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.iosBundleId, rhs.iosBundleId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.appGroupId, rhs.appGroupId) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.androidCert, rhs.androidCert)
   }
 
   func hash(into hasher: inout Hasher) {
@@ -292,10 +284,11 @@ struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
     FirebaseCoreMessagesPigeonInternal.deepHash(value: iosClientId, hasher: &hasher)
     FirebaseCoreMessagesPigeonInternal.deepHash(value: iosBundleId, hasher: &hasher)
     FirebaseCoreMessagesPigeonInternal.deepHash(value: appGroupId, hasher: &hasher)
+    FirebaseCoreMessagesPigeonInternal.deepHash(value: androidCert, hasher: &hasher)
   }
 
-  var description: String {
-    "CoreFirebaseOptions(apiKey: \(String(describing: apiKey)), appId: \(String(describing: appId)), messagingSenderId: \(String(describing: messagingSenderId)), projectId: \(String(describing: projectId)), authDomain: \(String(describing: authDomain)), databaseURL: \(String(describing: databaseURL)), storageBucket: \(String(describing: storageBucket)), measurementId: \(String(describing: measurementId)), trackingId: \(String(describing: trackingId)), deepLinkURLScheme: \(String(describing: deepLinkURLScheme)), androidClientId: \(String(describing: androidClientId)), iosClientId: \(String(describing: iosClientId)), iosBundleId: \(String(describing: iosBundleId)), appGroupId: \(String(describing: appGroupId)))"
+  public var description: String {
+    return "CoreFirebaseOptions(apiKey: \(String(describing: apiKey)), appId: \(String(describing: appId)), messagingSenderId: \(String(describing: messagingSenderId)), projectId: \(String(describing: projectId)), authDomain: \(String(describing: authDomain)), databaseURL: \(String(describing: databaseURL)), storageBucket: \(String(describing: storageBucket)), measurementId: \(String(describing: measurementId)), trackingId: \(String(describing: trackingId)), deepLinkURLScheme: \(String(describing: deepLinkURLScheme)), androidClientId: \(String(describing: androidClientId)), iosClientId: \(String(describing: iosClientId)), iosBundleId: \(String(describing: iosBundleId)), appGroupId: \(String(describing: appGroupId)), androidCert: \(String(describing: androidCert)))"
   }
 }
 
@@ -303,8 +296,9 @@ struct CoreFirebaseOptions: Hashable, CustomStringConvertible {
 struct CoreInitializeResponse: Hashable, CustomStringConvertible {
   var name: String
   var options: CoreFirebaseOptions
-  var isAutomaticDataCollectionEnabled: Bool?
+  var isAutomaticDataCollectionEnabled: Bool? = nil
   var pluginConstants: [String?: Any?]
+
 
   // swift-format-ignore: AlwaysUseLowerCamelCase
   static func fromList(_ pigeonVar_list: [Any?]) -> CoreInitializeResponse? {
@@ -320,40 +314,31 @@ struct CoreInitializeResponse: Hashable, CustomStringConvertible {
       pluginConstants: pluginConstants
     )
   }
-
   func toList() -> [Any?] {
-    [
+    return [
       name,
       options,
       isAutomaticDataCollectionEnabled,
       pluginConstants,
     ]
   }
-
   static func == (lhs: CoreInitializeResponse, rhs: CoreInitializeResponse) -> Bool {
     if Swift.type(of: lhs) != Swift.type(of: rhs) {
       return false
     }
-    return FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.name, rhs.name)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.options, rhs.options)
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(
-        lhs.isAutomaticDataCollectionEnabled, rhs.isAutomaticDataCollectionEnabled
-      )
-      && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.pluginConstants, rhs.pluginConstants)
+    return FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.name, rhs.name) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.options, rhs.options) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.isAutomaticDataCollectionEnabled, rhs.isAutomaticDataCollectionEnabled) && FirebaseCoreMessagesPigeonInternal.deepEquals(lhs.pluginConstants, rhs.pluginConstants)
   }
 
   func hash(into hasher: inout Hasher) {
     hasher.combine("CoreInitializeResponse")
     FirebaseCoreMessagesPigeonInternal.deepHash(value: name, hasher: &hasher)
     FirebaseCoreMessagesPigeonInternal.deepHash(value: options, hasher: &hasher)
-    FirebaseCoreMessagesPigeonInternal.deepHash(
-      value: isAutomaticDataCollectionEnabled, hasher: &hasher
-    )
+    FirebaseCoreMessagesPigeonInternal.deepHash(value: isAutomaticDataCollectionEnabled, hasher: &hasher)
     FirebaseCoreMessagesPigeonInternal.deepHash(value: pluginConstants, hasher: &hasher)
   }
 
-  var description: String {
-    "CoreInitializeResponse(name: \(String(describing: name)), options: \(String(describing: options)), isAutomaticDataCollectionEnabled: \(String(describing: isAutomaticDataCollectionEnabled)), pluginConstants: \(String(describing: pluginConstants)))"
+  public var description: String {
+    return "CoreInitializeResponse(name: \(String(describing: name)), options: \(String(describing: options)), isAutomaticDataCollectionEnabled: \(String(describing: isAutomaticDataCollectionEnabled)), pluginConstants: \(String(describing: pluginConstants)))"
   }
 }
 
@@ -361,9 +346,9 @@ private class FirebaseCoreMessagesPigeonCodecReader: FlutterStandardReader {
   override func readValue(ofType type: UInt8) -> Any? {
     switch type {
     case 129:
-      return CoreFirebaseOptions.fromList(readValue() as! [Any?])
+      return CoreFirebaseOptions.fromList(self.readValue() as! [Any?])
     case 130:
-      return CoreInitializeResponse.fromList(readValue() as! [Any?])
+      return CoreInitializeResponse.fromList(self.readValue() as! [Any?])
     default:
       return super.readValue(ofType: type)
     }
@@ -386,53 +371,39 @@ private class FirebaseCoreMessagesPigeonCodecWriter: FlutterStandardWriter {
 
 private class FirebaseCoreMessagesPigeonCodecReaderWriter: FlutterStandardReaderWriter {
   override func reader(with data: Data) -> FlutterStandardReader {
-    FirebaseCoreMessagesPigeonCodecReader(data: data)
+    return FirebaseCoreMessagesPigeonCodecReader(data: data)
   }
 
   override func writer(with data: NSMutableData) -> FlutterStandardWriter {
-    FirebaseCoreMessagesPigeonCodecWriter(data: data)
+    return FirebaseCoreMessagesPigeonCodecWriter(data: data)
   }
 }
 
 class FirebaseCoreMessagesPigeonCodec: FlutterStandardMessageCodec, @unchecked Sendable {
-  static let shared = FirebaseCoreMessagesPigeonCodec(
-    readerWriter: FirebaseCoreMessagesPigeonCodecReaderWriter()
-  )
+  static let shared = FirebaseCoreMessagesPigeonCodec(readerWriter: FirebaseCoreMessagesPigeonCodecReaderWriter())
 }
+
 
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol FirebaseCoreHostApi {
-  func initializeApp(
-    appName: String, initializeAppRequest: CoreFirebaseOptions,
-    completion: @escaping (Result<CoreInitializeResponse, Error>) -> Void)
+  func initializeApp(appName: String, initializeAppRequest: CoreFirebaseOptions, completion: @escaping (Result<CoreInitializeResponse, Error>) -> Void)
   func initializeCore(completion: @escaping (Result<[CoreInitializeResponse], Error>) -> Void)
   func optionsFromResource(completion: @escaping (Result<CoreFirebaseOptions, Error>) -> Void)
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
 class FirebaseCoreHostApiSetup {
-  static var codec: FlutterStandardMessageCodec {
-    FirebaseCoreMessagesPigeonCodec.shared
-  }
-
+  static var codec: FlutterStandardMessageCodec { FirebaseCoreMessagesPigeonCodec.shared }
   /// Sets up an instance of `FirebaseCoreHostApi` to handle messages through the `binaryMessenger`.
-  static func setUp(
-    binaryMessenger: FlutterBinaryMessenger, api: FirebaseCoreHostApi?,
-    messageChannelSuffix: String = ""
-  ) {
+  static func setUp(binaryMessenger: FlutterBinaryMessenger, api: FirebaseCoreHostApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    let initializeAppChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.initializeApp\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let initializeAppChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.initializeApp\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       initializeAppChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let appNameArg = args[0] as! String
         let initializeAppRequestArg = args[1] as! CoreFirebaseOptions
-        api.initializeApp(appName: appNameArg, initializeAppRequest: initializeAppRequestArg) {
-          result in
+        api.initializeApp(appName: appNameArg, initializeAppRequest: initializeAppRequestArg) { result in
           switch result {
           case .success(let res):
             reply(wrapResult(res))
@@ -444,12 +415,8 @@ class FirebaseCoreHostApiSetup {
     } else {
       initializeAppChannel.setMessageHandler(nil)
     }
-    let initializeCoreChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.initializeCore\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let initializeCoreChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.initializeCore\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       initializeCoreChannel.setMessageHandler { _, reply in
         api.initializeCore { result in
           switch result {
@@ -463,12 +430,8 @@ class FirebaseCoreHostApiSetup {
     } else {
       initializeCoreChannel.setMessageHandler(nil)
     }
-    let optionsFromResourceChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.optionsFromResource\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let optionsFromResourceChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseCoreHostApi.optionsFromResource\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       optionsFromResourceChannel.setMessageHandler { _, reply in
         api.optionsFromResource { result in
           switch result {
@@ -484,36 +447,21 @@ class FirebaseCoreHostApiSetup {
     }
   }
 }
-
 /// Generated protocol from Pigeon that represents a handler of messages from Flutter.
 protocol FirebaseAppHostApi {
-  func setAutomaticDataCollectionEnabled(
-    appName: String, enabled: Bool,
-    completion: @escaping (Result<Void, Error>) -> Void)
-  func setAutomaticResourceManagementEnabled(
-    appName: String, enabled: Bool,
-    completion: @escaping (Result<Void, Error>) -> Void)
+  func setAutomaticDataCollectionEnabled(appName: String, enabled: Bool, completion: @escaping (Result<Void, Error>) -> Void)
+  func setAutomaticResourceManagementEnabled(appName: String, enabled: Bool, completion: @escaping (Result<Void, Error>) -> Void)
   func delete(appName: String, completion: @escaping (Result<Void, Error>) -> Void)
 }
 
 /// Generated setup class from Pigeon to handle messages through the `binaryMessenger`.
 class FirebaseAppHostApiSetup {
-  static var codec: FlutterStandardMessageCodec {
-    FirebaseCoreMessagesPigeonCodec.shared
-  }
-
+  static var codec: FlutterStandardMessageCodec { FirebaseCoreMessagesPigeonCodec.shared }
   /// Sets up an instance of `FirebaseAppHostApi` to handle messages through the `binaryMessenger`.
-  static func setUp(
-    binaryMessenger: FlutterBinaryMessenger, api: FirebaseAppHostApi?,
-    messageChannelSuffix: String = ""
-  ) {
+  static func setUp(binaryMessenger: FlutterBinaryMessenger, api: FirebaseAppHostApi?, messageChannelSuffix: String = "") {
     let channelSuffix = messageChannelSuffix.count > 0 ? ".\(messageChannelSuffix)" : ""
-    let setAutomaticDataCollectionEnabledChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.setAutomaticDataCollectionEnabled\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let setAutomaticDataCollectionEnabledChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.setAutomaticDataCollectionEnabled\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       setAutomaticDataCollectionEnabledChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let appNameArg = args[0] as! String
@@ -530,18 +478,13 @@ class FirebaseAppHostApiSetup {
     } else {
       setAutomaticDataCollectionEnabledChannel.setMessageHandler(nil)
     }
-    let setAutomaticResourceManagementEnabledChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.setAutomaticResourceManagementEnabled\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let setAutomaticResourceManagementEnabledChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.setAutomaticResourceManagementEnabled\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       setAutomaticResourceManagementEnabledChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let appNameArg = args[0] as! String
         let enabledArg = args[1] as! Bool
-        api.setAutomaticResourceManagementEnabled(appName: appNameArg, enabled: enabledArg) {
-          result in
+        api.setAutomaticResourceManagementEnabled(appName: appNameArg, enabled: enabledArg) { result in
           switch result {
           case .success:
             reply(wrapResult(nil))
@@ -553,12 +496,8 @@ class FirebaseAppHostApiSetup {
     } else {
       setAutomaticResourceManagementEnabledChannel.setMessageHandler(nil)
     }
-    let deleteChannel = FlutterBasicMessageChannel(
-      name:
-        "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.delete\(channelSuffix)",
-      binaryMessenger: binaryMessenger, codec: codec
-    )
-    if let api {
+    let deleteChannel = FlutterBasicMessageChannel(name: "dev.flutter.pigeon.firebase_core_platform_interface.FirebaseAppHostApi.delete\(channelSuffix)", binaryMessenger: binaryMessenger, codec: codec)
+    if let api = api {
       deleteChannel.setMessageHandler { message, reply in
         let args = message as! [Any?]
         let appNameArg = args[0] as! String

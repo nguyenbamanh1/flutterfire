@@ -27,6 +27,9 @@ import 'package:mockito/mockito.dart';
 // ignore: avoid_implementing_value_types
 class MockFirebaseApp extends Mock implements FirebaseApp {
   @override
+  String get name => '[DEFAULT]';
+
+  @override
   FirebaseOptions get options => MockFirebaseOptions();
 
   @override

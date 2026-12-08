@@ -118,7 +118,8 @@ public class FLTFirebaseCorePlugin: NSObject, FlutterPlugin, FLTFirebasePluginPr
       androidClientId: nil,
       iosClientId: options.clientID,
       iosBundleId: options.bundleID,
-      appGroupId: options.appGroupID
+      appGroupId: options.appGroupID,
+      androidCert: nil
     )
   }
 

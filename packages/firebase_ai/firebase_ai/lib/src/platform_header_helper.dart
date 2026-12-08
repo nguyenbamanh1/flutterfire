@@ -19,12 +19,12 @@ import 'package:flutter/services.dart';
 @visibleForTesting
 const platformHeaderChannel = MethodChannel('plugins.flutter.io/firebase_ai');
 
-Map<String, String>? _cachedHeaders;
+final Map<String?, Map<String, String>> _cachedHeaders = {};
 
 /// Clears the cached platform headers. Only for use in tests.
 @visibleForTesting
 void clearPlatformSecurityHeadersCache() {
-  _cachedHeaders = null;
+  _cachedHeaders.clear();
 }
 
 /// Returns platform-specific security headers for API key restrictions.
@@ -34,18 +34,25 @@ void clearPlatformSecurityHeadersCache() {
 /// - **iOS/macOS**: `x-ios-bundle-identifier`
 /// - **Web/other**: empty map (no plugin registered)
 ///
-/// Results are cached since platform identity does not change at runtime.
-Future<Map<String, String>> getPlatformSecurityHeaders() async {
+/// Results are cached per [appName] since platform identity does not change at
+/// runtime.
+Future<Map<String, String>> getPlatformSecurityHeaders({
+  String? appName,
+}) async {
   if (kIsWeb) return const {};
-  if (_cachedHeaders != null) return _cachedHeaders!;
+  final cached = _cachedHeaders[appName];
+  if (cached != null) return cached;
 
   try {
     final result = await platformHeaderChannel.invokeMapMethod<String, String>(
       'getPlatformHeaders',
+      appName != null ? <String, Object?>{'appName': appName} : null,
     );
-    _cachedHeaders = result ?? const {};
+    final headers = result ?? const {};
+    _cachedHeaders[appName] = headers;
+    return headers;
   } catch (_) {
-    _cachedHeaders = const {};
+    _cachedHeaders[appName] = const {};
+    return const {};
   }
-  return _cachedHeaders!;
 }

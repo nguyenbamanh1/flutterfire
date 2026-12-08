@@ -44,6 +44,7 @@ class FlutterFirebaseCorePlugin : FlutterPlugin, FirebaseCoreHostApi, FirebaseAp
         databaseURL = options.databaseUrl,
         storageBucket = options.storageBucket,
         trackingId = options.gaTrackingId,
+        androidCert = options.androidCert,
     )
   }
 
@@ -110,6 +111,7 @@ class FlutterFirebaseCorePlugin : FlutterPlugin, FirebaseCoreHostApi, FirebaseAp
                 .setProjectId(initializeAppRequest.projectId)
                 .setStorageBucket(initializeAppRequest.storageBucket)
                 .setGaTrackingId(initializeAppRequest.trackingId)
+                .setAndroidCert(initializeAppRequest.androidCert)
                 .build()
         // TODO(Salakar) hacky workaround a bug with FirebaseInAppMessaging causing the error:
         //    Can't create handler inside thread Thread[pool-3-thread-1,5,main] that has not

@@ -65,9 +65,10 @@ android {
   dependencies {
     api firebaseCoreProject
     implementation platform("com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty("FirebaseSDKVersion", firebaseCoreProject)}")
-    implementation 'com.google.firebase:firebase-appcheck-debug'
-    implementation 'com.google.firebase:firebase-appcheck-playintegrity'
-    implementation 'com.google.firebase:firebase-appcheck-recaptcha'
+    implementation "com.google.firebase:firebase-appcheck:${getRootProjectExtOrCoreProperty("FirebaseAppCheckVersion", firebaseCoreProject)}"
+    implementation "com.google.firebase:firebase-appcheck-debug:${getRootProjectExtOrCoreProperty("FirebaseAppCheckVersion", firebaseCoreProject)}"
+    implementation "com.google.firebase:firebase-appcheck-playintegrity:${getRootProjectExtOrCoreProperty("FirebaseAppCheckVersion", firebaseCoreProject)}"
+    implementation "com.google.firebase:firebase-appcheck-recaptcha:${getRootProjectExtOrCoreProperty("FirebaseAppCheckVersion", firebaseCoreProject)}"
     implementation 'androidx.annotation:annotation:1.7.0'
   }
 }

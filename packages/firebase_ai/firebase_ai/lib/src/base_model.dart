@@ -312,7 +312,15 @@ abstract class BaseModel {
       // Add platform-specific headers for API key restrictions.
       // Android: X-Android-Package + X-Android-Cert
       // iOS/macOS: x-ios-bundle-identifier
-      headers.addAll(await getPlatformSecurityHeaders());
+      String? appName;
+      if (app != null) {
+        try {
+          appName = app.name;
+        } catch (_) {
+          // Allow test mocks that do not stub FirebaseApp.name.
+        }
+      }
+      headers.addAll(await getPlatformSecurityHeaders(appName: appName));
       return headers;
     };
   }

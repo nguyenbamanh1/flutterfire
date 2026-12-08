@@ -11,17 +11,50 @@ buildscript {
     }
 }
 
-rootProject.allprojects {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
-
 def getRootProjectExtOrDefaultProperty(name) {
     if (!rootProject.ext.has("FlutterFire")) return project.properties[name]
     if (!rootProject.ext.get("FlutterFire")[name]) return project.properties[name]
     return rootProject.ext.get("FlutterFire").get(name)
+}
+
+def localFirebaseMavenRepoPath = getRootProjectExtOrDefaultProperty("FirebaseAndroidSdkLocalRepo")
+def localFirebaseMavenRepoDir = localFirebaseMavenRepoPath ? project.file(localFirebaseMavenRepoPath) : null
+def localFirebaseVersions = [
+    "firebase-common"                : getRootProjectExtOrDefaultProperty("FirebaseCommonVersion"),
+    "firebase-installations"         : getRootProjectExtOrDefaultProperty("FirebaseInstallationsVersion"),
+    "firebase-config"                : getRootProjectExtOrDefaultProperty("FirebaseConfigVersion"),
+    "firebase-appcheck"              : getRootProjectExtOrDefaultProperty("FirebaseAppCheckVersion"),
+    "firebase-appcheck-debug"        : getRootProjectExtOrDefaultProperty("FirebaseAppCheckVersion"),
+    "firebase-appcheck-playintegrity": getRootProjectExtOrDefaultProperty("FirebaseAppCheckVersion"),
+    "firebase-appcheck-recaptcha"    : getRootProjectExtOrDefaultProperty("FirebaseAppCheckVersion"),
+    "firebase-inappmessaging"        : getRootProjectExtOrDefaultProperty("FirebaseInAppMessagingVersion"),
+    "firebase-inappmessaging-display": getRootProjectExtOrDefaultProperty("FirebaseInAppMessagingVersion"),
+]
+
+rootProject.allprojects {
+    repositories {
+        if (localFirebaseMavenRepoDir != null && localFirebaseMavenRepoDir.exists()) {
+            def localRepo = maven {
+                name = "FirebaseAndroidSdkLocal"
+                url = localFirebaseMavenRepoDir.toURI()
+            }
+            remove(localRepo)
+            addFirst(localRepo)
+        }
+        google()
+        mavenCentral()
+    }
+    configurations.configureEach {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == "com.google.firebase") {
+                def overrideVersion = localFirebaseVersions[details.requested.name]
+                if (overrideVersion) {
+                    details.useVersion(overrideVersion)
+                    details.because("Use locally built firebase-android-sdk artifact from ${localFirebaseMavenRepoPath}")
+                }
+            }
+        }
+    }
 }
 
 android {
@@ -57,7 +90,7 @@ android {
 
     dependencies {
         implementation platform("com.google.firebase:firebase-bom:${getRootProjectExtOrDefaultProperty("FirebaseSDKVersion")}")
-        implementation "com.google.firebase:firebase-common"
+        implementation "com.google.firebase:firebase-common:${getRootProjectExtOrDefaultProperty("FirebaseCommonVersion")}"
 
         implementation 'androidx.annotation:annotation:1.7.0'
     }

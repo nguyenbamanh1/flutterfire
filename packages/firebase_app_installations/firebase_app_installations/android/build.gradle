@@ -65,7 +65,7 @@ android {
     dependencies {
       api firebaseCoreProject
       implementation platform("com.google.firebase:firebase-bom:${getRootProjectExtOrCoreProperty("FirebaseSDKVersion", firebaseCoreProject)}")
-      implementation 'com.google.firebase:firebase-installations'
+      implementation "com.google.firebase:firebase-installations:${getRootProjectExtOrCoreProperty("FirebaseInstallationsVersion", firebaseCoreProject)}"
     }
 }
 

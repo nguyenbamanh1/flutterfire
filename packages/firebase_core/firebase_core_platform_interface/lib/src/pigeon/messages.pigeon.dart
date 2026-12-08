@@ -130,6 +130,7 @@ class CoreFirebaseOptions {
     this.iosClientId,
     this.iosBundleId,
     this.appGroupId,
+    this.androidCert,
   });
 
   String apiKey;
@@ -160,6 +161,8 @@ class CoreFirebaseOptions {
 
   String? appGroupId;
 
+  String? androidCert;
+
   List<Object?> _toList() {
     return <Object?>[
       apiKey,
@@ -176,6 +179,7 @@ class CoreFirebaseOptions {
       iosClientId,
       iosBundleId,
       appGroupId,
+      androidCert,
     ];
   }
 
@@ -200,6 +204,7 @@ class CoreFirebaseOptions {
       iosClientId: result[11] as String?,
       iosBundleId: result[12] as String?,
       appGroupId: result[13] as String?,
+      androidCert: result[14] as String?,
     );
   }
 
@@ -225,7 +230,8 @@ class CoreFirebaseOptions {
         _deepEquals(androidClientId, other.androidClientId) &&
         _deepEquals(iosClientId, other.iosClientId) &&
         _deepEquals(iosBundleId, other.iosBundleId) &&
-        _deepEquals(appGroupId, other.appGroupId);
+        _deepEquals(appGroupId, other.appGroupId) &&
+        _deepEquals(androidCert, other.androidCert);
   }
 
   @override
@@ -234,7 +240,7 @@ class CoreFirebaseOptions {
 
   @override
   String toString() {
-    return 'CoreFirebaseOptions(apiKey: $apiKey, appId: $appId, messagingSenderId: $messagingSenderId, projectId: $projectId, authDomain: $authDomain, databaseURL: $databaseURL, storageBucket: $storageBucket, measurementId: $measurementId, trackingId: $trackingId, deepLinkURLScheme: $deepLinkURLScheme, androidClientId: $androidClientId, iosClientId: $iosClientId, iosBundleId: $iosBundleId, appGroupId: $appGroupId)';
+    return 'CoreFirebaseOptions(apiKey: $apiKey, appId: $appId, messagingSenderId: $messagingSenderId, projectId: $projectId, authDomain: $authDomain, databaseURL: $databaseURL, storageBucket: $storageBucket, measurementId: $measurementId, trackingId: $trackingId, deepLinkURLScheme: $deepLinkURLScheme, androidClientId: $androidClientId, iosClientId: $iosClientId, iosBundleId: $iosBundleId, appGroupId: $appGroupId, androidCert: $androidCert)';
   }
 }
 

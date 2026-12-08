@@ -112,5 +112,33 @@ void main() {
 
       expect(headers, isEmpty);
     });
+
+    test('passes appName argument and caches headers per appName', () async {
+      final calls = <Object?>[];
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(platformHeaderChannel, (
+            MethodCall methodCall,
+          ) async {
+            calls.add(methodCall.arguments);
+            final args = methodCall.arguments as Map<Object?, Object?>?;
+            final appName = args?['appName'] as String?;
+            return <String, String>{
+              'X-Android-Package': 'com.example.test',
+              'X-Android-Cert': appName == 'secondary' ? 'CERT2' : 'CERT1',
+            };
+          });
+
+      final first = await getPlatformSecurityHeaders(appName: '[DEFAULT]');
+      final firstAgain = await getPlatformSecurityHeaders(appName: '[DEFAULT]');
+      final second = await getPlatformSecurityHeaders(appName: 'secondary');
+
+      expect(first['X-Android-Cert'], 'CERT1');
+      expect(firstAgain['X-Android-Cert'], 'CERT1');
+      expect(second['X-Android-Cert'], 'CERT2');
+      expect(calls, [
+        {'appName': '[DEFAULT]'},
+        {'appName': 'secondary'},
+      ]);
+    });
   });
 }
